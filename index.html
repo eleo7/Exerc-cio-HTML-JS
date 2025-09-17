@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt.br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício HTML + JS</title>
+     <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input { margin: 5px; padding: 5px; }
+    #mensagem { margin-top: 10px; font-weight: bold; }
+    .sucesso { color: green; }
+    .erro { color: red; }
+  </style>
+</head>
+<body>
+    <h2>Validação de Números</h2>
+
+    <form id="formulario">
+    <label for="campoA">Campo A:</label>
+    <input type="number" id="campoA" name="campoA" required><br>
+        <label for="campoB">Campo B:</label>
+    <input type="number" id="campoB" name="campoB" required><br>
+         <button type="submit">Enviar</button>
+  </form>
+    <p id="mensagem"></p>
+
+<script>
+    // 3) Validação com JS
+    const formulario = document.getElementById("formulario");
+    const mensagem = document.getElementById("mensagem");
+
+    formulario.addEventListener("submit", function(event) {
+      event.preventDefault(); // evita recarregar a página
+
+      const a = parseFloat(document.getElementById("campoA").value);
+      const b = parseFloat(document.getElementById("campoB").value);
+
+      // 4) Exibe mensagens conforme a validação
+      if (b > a) {
+        mensagem.textContent = "✅ Formulário válido! O número B é maior que o número A.";
+        mensagem.className = "sucesso";
+      } else {
+        mensagem.textContent = "❌ Formulário inválido! O número B deve ser maior que o número A.";
+        mensagem.className = "erro";
+      }
+    });
+  </script>
+
+</body>
+</html>
